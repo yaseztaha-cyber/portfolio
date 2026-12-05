@@ -25,7 +25,7 @@ Intended location: `D:\YASEZ_HOME\projects\yassen-portfolio` (copy this folder t
 | Repo visibility | `repo.visibility: "public" \| "private"` per project (private = label only, never linked) |
 | Hide "Evidence still needed" panels | `profile.showEvidenceGaps = false` |
 
-Also edit the static tags in `index.html` (title, description, OG, JSON-LD) and `public/sitemap.xml`, `public/robots.txt`, and `profile.siteUrl` when a real domain exists. Replace `https://yassen-portfolio.example`.
+Also edit the static tags in `index.html` (title, description, OG, JSON-LD) and `public/sitemap.xml`, `public/robots.txt`, and `profile.siteUrl` when a real domain exists. Replace `https://yassentahaprotolio.yaseztaha.workers.dev`.
 
 ## Architecture
 

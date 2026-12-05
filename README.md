@@ -41,7 +41,7 @@ This is a static single-file site. Recommended Cloudflare Pages settings:
 - Environment variables: none required
 - SPA fallback: not needed (hash routing)
 
-Because the build emits a single self-contained `index.html`, no server-side routing or rewrite rules are required. Replace the placeholder host `https://yassen-portfolio.example` in `index.html`, `public/robots.txt`, `public/sitemap.xml` and `src/content/profile.ts` (`siteUrl`) once a real domain is approved.
+Because the build emits a single self-contained `index.html`, no server-side routing or rewrite rules are required. Replace the placeholder host `https://yassentahaprotolio.yaseztaha.workers.dev` in `index.html`, `public/robots.txt`, `public/sitemap.xml` and `src/content/profile.ts` (`siteUrl`) once a real domain is approved.
 
 ## Repository
 

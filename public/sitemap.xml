@@ -3,7 +3,7 @@
      treat as one document; see docs/DOCS.md "SEO" for pre-rendering options. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://yassen-portfolio.example/</loc>
+    <loc>https://yassentahaprotolio.yaseztaha.workers.dev/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
