@@ -2,5 +2,10 @@
 <!-- Replace the host after an approved deployment. The site uses hash routes (#/work/...), which crawlers
      treat as one document; see docs/DOCS.md "SEO" for pre-rendering options. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://yassen-portfolio.example/</loc></url>
+  <url>
+    <loc>https://yassen-portfolio.example/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>
