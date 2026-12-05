@@ -226,7 +226,10 @@ html { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--fg) 35%
 /* form controls inherit the active colour environment */
 input, textarea, select { color: inherit; font: inherit; border-radius: 0; }
 input::placeholder { color: color-mix(in oklab, var(--fg) 45%, var(--bg)); }
-textarea:focus, input:focus { outline: none; }
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
 
 /* archive preview reveal */
 @keyframes reveal-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }

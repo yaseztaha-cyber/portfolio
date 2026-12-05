@@ -2,27 +2,64 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { images } from "@/content/assets";
 import type { ImageKey } from "@/content/types";
 
-/** Responsive gallery with an accessible lightbox (dialog, focus return, Esc / ← →). */
+/** Responsive gallery with an accessible lightbox (dialog, focus trap, focus return, Esc / ← →). */
 export function Gallery({ items }: { items: { key: ImageKey; caption?: string }[] }) {
   const [open, setOpen] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
 
-  const close = useCallback(() => { setOpen(null); opener.current?.focus(); }, []);
+  const close = useCallback(() => {
+    setOpen(null);
+    opener.current?.focus();
+  }, []);
   const step = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length]);
 
   useEffect(() => {
     if (open === null) return;
-    closeRef.current?.focus();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
     document.body.style.overflow = "hidden";
+    const focusables = Array.from(
+      dialog.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+    );
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    (first ?? dialog).focus();
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "Tab") { e.preventDefault(); closeRef.current?.focus(); }
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        step(1);
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        step(-1);
+        return;
+      }
+      if (e.key === "Tab" && focusables.length > 0) {
+        const active = document.activeElement as HTMLElement | null;
+        if (e.shiftKey) {
+          if (active === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [open, close, step]);
 
   return (
@@ -51,14 +88,23 @@ export function Gallery({ items }: { items: { key: ImageKey; caption?: string }[
       </ul>
 
       {open !== null && (
-        <div role="dialog" aria-modal="true" aria-label="Image viewer" className="fixed inset-0 z-[220] flex flex-col items-center justify-center gap-5 bg-black/92 p-4 sm:p-10" style={{ background: "rgba(5,6,5,.94)" }} onClick={close}>
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image viewer"
+          tabIndex={-1}
+          className="fixed inset-0 z-[220] flex flex-col items-center justify-center gap-5 bg-black/92 p-4 sm:p-10"
+          style={{ background: "rgba(5,6,5,.94)" }}
+          onClick={close}
+        >
           <img src={images[items[open].key].src} alt={images[items[open].key].alt} className="max-h-[78vh] max-w-full object-contain" onClick={(e) => e.stopPropagation()} />
           <p className="mono max-w-[70ch] text-center text-white/80" onClick={(e) => e.stopPropagation()}>{items[open].caption ?? images[items[open].key].alt}</p>
           <div className="flex gap-3" onClick={(e) => e.stopPropagation()}>
             <button className="chip text-white" onClick={() => step(-1)} aria-label="Previous image">←</button>
             <span className="mono grid place-items-center px-3 text-white/70">{open + 1} / {items.length}</span>
             <button className="chip text-white" onClick={() => step(1)} aria-label="Next image">→</button>
-            <button ref={closeRef} className="chip text-white" onClick={close}>Close</button>
+            <button className="chip text-white" onClick={close}>Close</button>
           </div>
         </div>
       )}

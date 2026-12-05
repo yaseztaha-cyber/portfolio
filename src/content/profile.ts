@@ -19,7 +19,7 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/yassen-elnasher-560710418",
   },
   /** No approved address yet. Set a string here to light up the email action everywhere. */
-  email: null as string | null,
+  email: "yaseztaha@gmail.com",
   /** show "evidence still needed" panels on case studies (turn off before public launch if preferred) */
   showEvidenceGaps: true,
 
