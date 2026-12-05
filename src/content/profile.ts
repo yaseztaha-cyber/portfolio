@@ -13,7 +13,7 @@ export const profile = {
   school: "STEM Gharbiya, Egypt",
   grade: "Grade 11",
   graduation: "2028",
-  siteUrl: "https://yassentahaprotolio.yaseztaha.workers.dev", // replace after approved deployment
+  siteUrl: "https://yassen-taha-portfolio.yaseztaha.workers.dev", // replace after approved deployment
   links: {
     github: "https://github.com/yaseztaha-cyber",
     linkedin: "https://www.linkedin.com/in/yassen-elnasher-560710418",

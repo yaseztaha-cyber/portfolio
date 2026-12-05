@@ -25,7 +25,7 @@ Intended location: `D:\YASEZ_HOME\projects\yassen-portfolio` (copy this folder t
 | Repo visibility | `repo.visibility: "public" \| "private"` per project (private = label only, never linked) |
 | Hide "Evidence still needed" panels | `profile.showEvidenceGaps = false` |
 
-Also edit the static tags in `index.html` (title, description, OG, JSON-LD) and `public/sitemap.xml`, `public/robots.txt`, and `profile.siteUrl` when a real domain exists. Replace `https://yassentahaprotolio.yaseztaha.workers.dev`.
+Also edit the static tags in `index.html` (title, description, OG, JSON-LD) and `public/sitemap.xml`, `public/robots.txt`, and `profile.siteUrl` when a real domain exists. Replace `https://yassen-taha-portfolio.yaseztaha.workers.dev`.
 
 ## Architecture
 
@@ -71,9 +71,9 @@ Skip link, semantic landmarks, route focus + live-region announcement, accessibl
 
 Static title, description, Open Graph/Twitter tags, JSON-LD `Person`, inline SVG favicon, `public/og.png` (1200×630, rendered from the site's own hero), `robots.txt`, `sitemap.xml`. Per-route title/description/canonical update at runtime. **Limitation:** LinkedIn and most crawlers do not run JavaScript, so shared links preview the site-level card, and hash routes (`#/work/echoes`) are one document to search engines. For per-page previews, pre-render routes or host with real paths (e.g. migrate to History routing + a static prerender step) — not done without approval.
 
-## Deployment (not performed)
+## Deployment
 
-Nothing has been deployed, no domain bought, no repository changed. When approved: upload `dist/` to any static host (GitHub Pages, Netlify, Cloudflare Pages), set `siteUrl` and the absolute URLs in `index.html`, `robots.txt`, `sitemap.xml`, then test the link in LinkedIn's Post Inspector.
+Production is deployed with Cloudflare Workers at `https://yassen-taha-portfolio.yaseztaha.workers.dev/`. Pushes to `main` deploy through the connected Worker. Keep `siteUrl` and absolute URLs in `index.html`, `robots.txt`, `sitemap.xml` aligned with that origin. Test shared links in LinkedIn's Post Inspector after changes.
 
 ## Contact form
 

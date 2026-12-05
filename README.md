@@ -29,19 +29,18 @@ npx tsc --noEmit   # type-check
 
 Editable content lives in `src/content/`. See `docs/DOCS.md` for the operating manual, content-update guide, verification and deployment notes.
 
-## Deployment (Cloudflare Pages — recommended)
+## Deployment (Cloudflare Workers)
 
-This is a static single-file site. Recommended Cloudflare Pages settings:
+This is a static single-file site deployed with Cloudflare Workers.
 
-- Framework preset: `Vite`
+- Production URL: `https://yassen-taha-portfolio.yaseztaha.workers.dev/`
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Root directory: `/` (project root)
 - Production branch: `main`
 - Environment variables: none required
 - SPA fallback: not needed (hash routing)
 
-Because the build emits a single self-contained `index.html`, no server-side routing or rewrite rules are required. Replace the placeholder host `https://yassentahaprotolio.yaseztaha.workers.dev` in `index.html`, `public/robots.txt`, `public/sitemap.xml` and `src/content/profile.ts` (`siteUrl`) once a real domain is approved.
+Because the build emits a single self-contained `index.html`, no server-side routing or rewrite rules are required.
 
 ## Repository
 
