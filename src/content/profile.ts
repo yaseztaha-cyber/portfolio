@@ -16,7 +16,7 @@ export const profile = {
   siteUrl: "https://yassen-portfolio.example", // replace after approved deployment
   links: {
     github: "https://github.com/yaseztaha-cyber",
-    linkedin: "https://www.linkedin.com/in/yassen-elnaher-560710418",
+    linkedin: "https://www.linkedin.com/in/yassen-elnasher-560710418",
   },
   /** No approved address yet. Set a string here to light up the email action everywhere. */
   email: null as string | null,

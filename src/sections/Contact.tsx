@@ -25,7 +25,7 @@ export function ContactSection({ full = false }: { full?: boolean }) {
   };
 
   const rows = [
-    { k: "LinkedIn", v: "yassen-elnaher-560710418", href: profile.links.linkedin },
+    { k: "LinkedIn", v: "yassen-elnasher-560710418", href: profile.links.linkedin },
     { k: "GitHub", v: "yaseztaha-cyber", href: profile.links.github },
     profile.email ? { k: "Email", v: profile.email, href: `mailto:${profile.email}` } : { k: "Email", v: "Address to be added once approved", href: null },
   ];
