@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace the host after an approved deployment. The site uses hash routes (#/work/...), which crawlers
+     treat as one document; see docs/DOCS.md "SEO" for pre-rendering options. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://yassen-portfolio.example/</loc></url>
+</urlset>

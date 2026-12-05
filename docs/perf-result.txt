@@ -1,0 +1,7 @@
+home (manifesto/porcelain, hero shader paused): 22 fps
+home (pinned horizontal showcase): 50 fps
+case study scroll: 59 fps
+home (manifesto/porcelain, hero shader paused): 22 fps
+home (pinned horizontal showcase): 60 fps
+case study scroll: 60 fps
+{"domContentLoadedMs":98,"loadMs":102,"fcpMs":164,"hero_fps_swiftshader_cpu":13,"scrolling_fps_swiftshader_cpu":3}
